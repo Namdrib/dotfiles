@@ -29,7 +29,7 @@ colors() {
 
 	for i in {0..256}; do
 		o=00$i;
-		echo -e ${o:${#o}-3:3} "$(tput setaf "$i";tput setab "$i")""${Y// /=}""$X";
+		echo -e "${o:${#o}-3:3}" "$(tput setaf "$i";tput setab "$i")""${Y// /=}""$X";
 	done
 }
 

@@ -1,0 +1,5 @@
+# Don't follow non-constant sources
+disable=SC1090
+
+# Don't follow inputs
+disable=SC1091
