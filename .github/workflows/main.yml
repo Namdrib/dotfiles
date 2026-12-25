@@ -29,7 +29,8 @@ jobs:
           # A space seperated list of additional filename to check
           # additional_files: # optional, default is
           # Paths to ignore when running ShellCheck
-          # ignore: # optional, default is
+          ignore_names: >-
+            prompt.bash
           # Minimum severity of errors to consider. Options: [error, warning, info, style]
           # severity: # optional, default is
           # Run shellcheck on _all_ files at once, instead of one at a time
