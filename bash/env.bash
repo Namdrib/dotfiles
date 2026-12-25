@@ -40,23 +40,32 @@ shopt -s no_empty_cmd_completion
 #export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # ssh-agent {{{
-env=~/.ssh/agent.env
 
 agent_load_env () {
 	[ -f "$env" ] && source "$env" >| /dev/null
 }
 
 agent_start () {
+	echo "Starting ssh-agent from env.bash"
 	(umask 077; ssh-agent >| "$env")
 	source "$env" >| /dev/null
 }
 
+# See if there's already a session-managed socket variable
+# For example, if the graphical login manager started it
+if [ -S "${XDG_RUNTIME_DIR}/ssh-agent.socket" ]; then
+	export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
+fi
+
+env=~/.ssh/agent.env
+
 agent_load_env
 
 # agent_run_state: 0=agent running w/ key; 1=agent w/o key; 2= agent not running
-agent_run_state=$(ssh-add -l > /dev/null 2>&1; echo $?)
+ssh-add -l > /dev/null 2>&1
+agent_run_state=$?
 
-if [ ! "$SSH_AUTH_SOCK" ] || [ "$agent_run_state" = 2 ]; then
+if [ ! "${SSH_AUTH_SOCK}" ] || [ ! -S "${SSH_AUTH_SOCK}" ] || [ "$agent_run_state" = 2 ]; then
 	agent_start
 	ssh-add
 elif [ "$SSH_AUTH_SOCK" ] && [ "$agent_run_state" = 1 ]; then
