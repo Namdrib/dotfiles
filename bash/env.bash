@@ -94,8 +94,11 @@ fi
 # Source powerline {{{
 if [ -f "$(/usr/bin/which powerline-daemon)" ]; then
 	powerline-daemon -q
-	POWERLINE_BASH_CONTINUATION=1
-	POWERLINE_BASH_SELECT=1
+	# shellcheck disable=SC2034
+	{
+		POWERLINE_BASH_CONTINUATION=1
+		POWERLINE_BASH_SELECT=1
+	}
 
 	# Fedora
 	if [ -f /usr/share/powerline/bash/powerline.sh ]; then
