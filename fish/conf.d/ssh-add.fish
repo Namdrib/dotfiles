@@ -10,9 +10,10 @@ if status is-interactive
 		# returns 1 when there are no identities
 		# returns 2 if the agent can't be reached
 		ssh-add -l > /dev/null
+		set -l ssh_add_status $status
 
 		# If there are currently no identities, add them now
-		if test $status -gt 0
+		if test $ssh_add_status -eq 1
 			ssh-add
 		end
 	end
