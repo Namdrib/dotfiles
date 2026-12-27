@@ -30,7 +30,7 @@ window-rule {
 // Open Steam games fullscreen in the gaming workspace
 window-rule {
     match app-id=r#"steam_app_*"#
-    match app-id="gamescope"
+    match app-id="gamescope|Hollow Knight Silksong"
     open-on-workspace "gaming"
     open-fullscreen true
     open-focused true
