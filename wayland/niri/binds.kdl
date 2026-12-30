@@ -23,10 +23,6 @@ binds {
     Alt+Space hotkey-overlay-title="Open Krunner" { "spawn" "krunner"; }
     Mod+Alt+D hotkey-overlay-title="Toggle Light/Dark" { "spawn" "darkman" "toggle"; }
 
-		// Screencasting shortcuts
-		Mod+F1 { spawn "bash" "-c" "niri msg action set-dynamic-cast-window --id $(niri msg --json pick-window | jq .id)"; }
-		Mod+F3 { spawn "bash" "-c" "niri msg action clear-dynamic-cast-target"; }
-
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
     // For example, this is a standard bind to toggle the screen reader (orca).
@@ -282,6 +278,15 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+
+    // When starting a window screencast, you can pick a special
+    // "niri Dynamic Cast Target" stream. Then, use the following binds
+    // to change what it shows without having to restart the stream.
+    //
+    // https://niri-wm.github.io/niri/Screencasting.html#dynamic-screencast-target
+    Super+Alt+M { set-dynamic-cast-monitor; }  // Show the focused monitor.
+    Super+Alt+W { set-dynamic-cast-window; }   // Show the focused window.
+    Super+Alt+C { clear-dynamic-cast-target; } // Clear (show nothing).
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
